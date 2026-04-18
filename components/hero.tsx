@@ -40,7 +40,7 @@ export function Hero() {
             <div className="relative">
               <div className="absolute -inset-4 rounded-full bg-primary/20 blur-3xl" />
               <Image
-                src="https://v0.blob.core.windows.net/v0-v0-chat-prod/rnBZ0Fk66qC.png"
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-fEQvhhkfVl014R4FuS5fxjdTc22psU.png"
                 alt="Ummehandicrafts"
                 width={400}
                 height={400}

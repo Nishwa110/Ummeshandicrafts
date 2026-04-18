@@ -17,7 +17,7 @@ export function Header({ onCartClick }: HeaderProps) {
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
         <div className="flex items-center gap-3">
           <Image
-            src="https://v0.blob.core.windows.net/v0-v0-chat-prod/rnBZ0Fk66qC.png"
+            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-fEQvhhkfVl014R4FuS5fxjdTc22psU.png"
             alt="Ummehandicrafts Logo"
             width={60}
             height={60}

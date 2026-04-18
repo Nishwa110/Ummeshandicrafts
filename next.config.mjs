@@ -10,6 +10,10 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'v0.blob.core.windows.net',
       },
+      {
+        protocol: 'https',
+        hostname: 'hebbkx1anhila5yf.public.blob.vercel-storage.com',
+      },
     ],
   },
 }
