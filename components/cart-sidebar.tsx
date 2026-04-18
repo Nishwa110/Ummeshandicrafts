@@ -112,12 +112,22 @@ export function CartSidebar({ open, onClose, onCheckout }: CartSidebarProps) {
             </ScrollArea>
 
             <div className="space-y-4 border-t border-border pt-4">
-              <Separator />
-              <div className="flex items-center justify-between text-lg font-semibold">
-                <span>Total</span>
-                <span className="text-primary">
-                  Rs. {totalPrice.toLocaleString()}
-                </span>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-muted-foreground">Subtotal</span>
+                  <span>Rs. {totalPrice.toLocaleString()}</span>
+                </div>
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-muted-foreground">Delivery Charges</span>
+                  <span>Rs. 350</span>
+                </div>
+                <Separator />
+                <div className="flex items-center justify-between text-lg font-semibold">
+                  <span>Total</span>
+                  <span className="text-primary">
+                    Rs. {(totalPrice + 350).toLocaleString()}
+                  </span>
+                </div>
               </div>
               <Button className="w-full" size="lg" onClick={onCheckout}>
                 Proceed to Checkout

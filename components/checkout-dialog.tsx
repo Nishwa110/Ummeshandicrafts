@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useCart } from "@/context/cart-context";
+import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -15,7 +16,9 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
-import { CheckCircle, MessageCircle } from "lucide-react";
+import { CheckCircle, MessageCircle, Loader2 } from "lucide-react";
+
+const DELIVERY_CHARGES = 350;
 
 interface CheckoutDialogProps {
   open: boolean;
@@ -33,6 +36,7 @@ export function CheckoutDialog({ open, onClose }: CheckoutDialogProps) {
   });
   const [bulkOrder, setBulkOrder] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -50,12 +54,48 @@ export function CheckoutDialog({ open, onClose }: CheckoutDialogProps) {
     window.open(`https://wa.me/9203150204505?text=${message}`, "_blank");
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real app, this would send to a backend
-    console.log("[v0] Order submitted:", { formData, items, totalPrice });
-    setSubmitted(true);
-    clearCart();
+    setLoading(true);
+
+    try {
+      const supabase = createClient();
+      const orderData = {
+        customer_name: formData.name,
+        phone: formData.phone,
+        city: formData.city,
+        address: formData.address,
+        notes: formData.notes || null,
+        items: items.map((item) => ({
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          quantity: item.quantity,
+          image: item.image,
+        })),
+        subtotal: totalPrice,
+        delivery_charges: DELIVERY_CHARGES,
+        total: totalPrice + DELIVERY_CHARGES,
+        status: "pending",
+      };
+
+      const { error } = await supabase.from("orders").insert(orderData);
+
+      if (error) {
+        console.error("[v0] Error saving order:", error);
+        alert("Failed to place order. Please try again.");
+        setLoading(false);
+        return;
+      }
+
+      setSubmitted(true);
+      clearCart();
+    } catch (err) {
+      console.error("[v0] Error:", err);
+      alert("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleClose = () => {
@@ -110,10 +150,19 @@ export function CheckoutDialog({ open, onClose }: CheckoutDialogProps) {
             ))}
           </div>
           <Separator className="my-2" />
+          <div className="flex justify-between text-sm">
+            <span>Subtotal</span>
+            <span>Rs. {totalPrice.toLocaleString()}</span>
+          </div>
+          <div className="flex justify-between text-sm">
+            <span>Delivery Charges</span>
+            <span>Rs. {DELIVERY_CHARGES.toLocaleString()}</span>
+          </div>
+          <Separator className="my-2" />
           <div className="flex justify-between font-semibold">
             <span>Total</span>
             <span className="text-primary">
-              Rs. {totalPrice.toLocaleString()}
+              Rs. {(totalPrice + DELIVERY_CHARGES).toLocaleString()}
             </span>
           </div>
         </div>
@@ -213,8 +262,17 @@ export function CheckoutDialog({ open, onClose }: CheckoutDialogProps) {
             </Button>
           )}
 
-          <Button type="submit" className="w-full" size="lg" disabled={bulkOrder}>
-            {bulkOrder ? "Use WhatsApp for Bulk Orders" : "Place Order"}
+          <Button type="submit" className="w-full" size="lg" disabled={bulkOrder || loading}>
+            {loading ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Placing Order...
+              </>
+            ) : bulkOrder ? (
+              "Use WhatsApp for Bulk Orders"
+            ) : (
+              "Place Order"
+            )}
           </Button>
         </form>
       </DialogContent>
