@@ -16,13 +16,15 @@ export function Header({ onCartClick }: HeaderProps) {
     <header className="sticky top-0 z-50 w-full border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60">
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
         <div className="flex items-center gap-3">
-          <Image
-            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-fEQvhhkfVl014R4FuS5fxjdTc22psU.png"
-            alt="Ummehandicrafts Logo"
-            width={60}
-            height={60}
-            className="rounded-full"
-          />
+          <div className="relative h-14 w-14 overflow-hidden rounded-full bg-secondary">
+            <Image
+              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-fEQvhhkfVl014R4FuS5fxjdTc22psU.png"
+              alt="Ummehandicrafts Logo"
+              fill
+              className="object-cover"
+              unoptimized
+            />
+          </div>
           <div>
             <h1 className="text-xl font-bold text-primary md:text-2xl">
               Ummehandicrafts
