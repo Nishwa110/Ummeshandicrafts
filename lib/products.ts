@@ -35,18 +35,10 @@ export const products: Product[] = [
   },
   {
     id: "5",
-    name: "Heart Tray Silicone Mold",
-    price: 850,
+    name: "Heart & Rectangle Tray Mold Set",
+    price: 1100,
     image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-CYMBU70rDQ18I88OZNk2LtoIyLJT5i.png",
-    description: "Romantic heart-shaped tray mold with small heart cutout design. Perfect for jewelry trays and decorative pieces.",
-    category: "Tray Molds",
-  },
-  {
-    id: "6",
-    name: "Rectangle Tray Mold",
-    price: 800,
-    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-CYMBU70rDQ18I88OZNk2LtoIyLJT5i.png",
-    description: "Classic rectangular tray mold with handle cutout. Great for serving trays, vanity trays, and decorative pieces.",
+    description: "2-piece set includes heart-shaped tray with small heart cutout and rectangle tray with handle. Perfect for jewelry trays, serving trays, and decorative pieces.",
     category: "Tray Molds",
   },
 ];
